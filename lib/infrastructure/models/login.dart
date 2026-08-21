@@ -1,33 +1,69 @@
-// To parse this JSON data, do
-//
-//     final loginModel = loginModelFromJson(jsonString);
-
 import 'dart:convert';
 
-LoginModel loginModelFromJson(String str) => LoginModel.fromJson(json.decode(str));
+/// LOGIN REQUEST
+class LoginRequest {
+  final String language;
+  final String companyCode;
+  final String email;
+  final String password;
+  final String deviceToken;
 
-String loginModelToJson(LoginModel data) => json.encode(data.toJson());
-
-class LoginModel {
-  final String? token;
-  final String? message;
-  final bool? status;
-
-  LoginModel({
-    this.token,
-    this.message,
-    this.status,
+  LoginRequest({
+    required this.language,
+    required this.companyCode,
+    required this.email,
+    required this.password,
+    required this.deviceToken,
   });
 
-  factory LoginModel.fromJson(Map<String, dynamic> json) => LoginModel(
-    token: json["token"],
-    message: json["message"],
-    status: json["status"],
-  );
+  Map<String, dynamic> toJson() {
+    return {
+      "language": language,
+      "company_code": companyCode,
+      "email": email,
+      "password": password,
+      "device_token": deviceToken,
+    };
+  }
+}
 
-  Map<String, dynamic> toJson() => {
-    "token": token,
-    "message": message,
-    "status": status,
-  };
+/// LOGIN RESPONSE
+class LoginResponse {
+  final bool success;
+  final String message;
+  final String? token;
+
+  LoginResponse({
+    required this.success,
+    required this.message,
+    this.token,
+  });
+
+  factory LoginResponse.fromJson(Map<String, dynamic> json) {
+    return LoginResponse(
+      success: json["success"] == true,
+      message: json["message"]?.toString() ?? "Login failed",
+      token: json["token"]?.toString(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "success": success,
+      "message": message,
+      "token": token,
+    };
+  }
+}
+
+LoginResponse loginResponseFromJson(String str) {
+  return LoginResponse.fromJson(
+    json.decode(str),
+  );
+}
+
+String loginResponseToJson(LoginResponse data) {
+  return json.encode(
+    data.toJson(),
+  );
 }

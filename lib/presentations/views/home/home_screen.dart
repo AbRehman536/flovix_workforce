@@ -1,3 +1,4 @@
+import 'package:flovix_workforce/presentations/views/auth/login.dart';
 import 'package:flovix_workforce/presentations/views/home/tasks.dart';
 import 'package:flovix_workforce/utils/app_constants.dart';
 import 'package:flutter/material.dart';
@@ -299,8 +300,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 child: Column(
                   children: [
-
-                    // ---------- TASK HEADER ----------
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -480,7 +479,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ================= TASK STATUS =================
+  // TASK STATUS
   Widget _taskStatus({
     required String title,
     required String count,
@@ -547,7 +546,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
 
       onTap: () {
-        // navigation logic
+        if (title == "logout") {
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> LoginScreen()));
+        }
       },
     );
   }

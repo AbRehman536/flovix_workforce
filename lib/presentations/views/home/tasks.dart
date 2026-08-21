@@ -82,7 +82,6 @@ class _TaskScreenState extends State<TaskScreen> {
       "icon": Icons.check,
     },
 
-    // Example Approved task
     {
       "order": "#6",
       "time": "Today, 4:30 PM",
@@ -104,7 +103,6 @@ class _TaskScreenState extends State<TaskScreen> {
       length: 5,
       child: Scaffold(
         backgroundColor: Colors.white,
-        // APP BAR
         appBar: AppBar(
           backgroundColor: Colors.white,
           elevation: 0,
@@ -151,7 +149,6 @@ class _TaskScreenState extends State<TaskScreen> {
             SizedBox(width: 10.w),
           ],
         ),
-        // BODY
         body: Column(
           children: [
             // FILTER SECTION
